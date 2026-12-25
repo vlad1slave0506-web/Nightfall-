@@ -1,43 +1,63 @@
 <!doctype html><html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nightfall NFC</title>
-<meta name="claude:search" content="Website for Nightfall NFC, a cyber football club. Shows season figures, a squad list with player stats and a tryout form, with angled silver and black blocks and a huge club name.">
+<meta name="claude:search" content="Website for Nightfall NFC, a cyber football club. A side menu switches between club tiles, player profiles, a lineup on a football pitch and a tryout form, in black and silver.">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#141418;--steel:linear-gradient(105deg,#15151b,#4c4e58 55%,#c9ccd4);box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:#141418}
-*{box-sizing:inherit;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font:16px/1.55 Manrope,system-ui,sans-serif;background:#fff;color:var(--ink)}
-h1,h2,h3,nav,.btn,.num{font-family:Oswald,Impact,sans-serif;text-transform:uppercase}
-nav{display:flex;justify-content:space-around;background:var(--ink);padding:14px 8px}nav a{color:#fff;text-decoration:none;font-size:.9rem}
-.hero{background:var(--ink);position:relative;overflow:hidden;text-align:center;padding:24px 0 56px}
-.hero:before{content:"";position:absolute;inset:0;background:var(--steel);clip-path:polygon(0 24%,38% 38%,86% 24%,100% 40%,100% 100%,0 100%)}
-h1{position:relative;color:#fff;font-size:21vw;line-height:1;letter-spacing:.01em}
-.hero img{position:relative;display:block;width:min(86%,430px);margin:-6vw auto 0;clip-path:polygon(50% 1%,65% 6%,89% 19%,88% 39%,93% 41%,90% 50%,96% 60%,87% 59%,72% 84%,50% 97%,28% 84%,13% 59%,4% 60%,10% 50%,7% 41%,12% 39%,11% 19%,35% 6%)}
-.cut{position:absolute;left:0;right:0;bottom:-1px;height:44px;background:#fff;clip-path:polygon(0 60%,55% 0,66% 80%,88% 15%,100% 70%,100% 100%,0 100%)}
-section{padding:36px 18px}h2{text-align:center;font-size:1.9rem;margin-bottom:20px}
-.wrap{max-width:760px;margin:auto}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.card{border:2px dotted #777b86;padding:14px 4px;text-align:center}.num{font-size:2.3rem;font-weight:700}
-.band{background:var(--steel);color:#fff;clip-path:polygon(0 0,28% 26px,100% 4px,100% calc(100% - 26px),62% 100%,0 calc(100% - 14px));padding:60px 18px 64px}
-.p{display:grid;grid-template-columns:1fr auto;gap:2px 12px;background:#fff;color:var(--ink);padding:14px 16px;margin-bottom:10px;box-shadow:0 8px 20px #0004}
-.p h3{font-size:1.25rem}.p .num{grid-row:span 2;align-self:center;font-size:1.8rem}.p span{color:#555a66;font-size:.9rem}
-.box{box-shadow:0 4px 24px #0002;padding:22px}
-input,select{width:100%;font:16px Manrope,sans-serif;padding:13px;margin-bottom:10px;border:1px solid #b9bcc5;background:#fff;color:var(--ink)}
-.btn{display:inline-block;background:var(--ink);color:#fff;border:0;padding:13px 26px;font-size:1rem;text-decoration:none;cursor:pointer}
-footer{background:var(--ink);color:#c9ccd4;text-align:center;padding:26px;font-size:.9rem}
+:root{color-scheme:dark;--steel:linear-gradient(160deg,#eceef2,#9a9da8);--w:84px;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:#08080a}
+*{box-sizing:inherit;margin:0;padding:0}
+body{font:15px/1.5 Manrope,system-ui,sans-serif;background:#08080a;color:#f2f2f4}
+h2,h3,aside a,.o,button{font-family:Oswald,Impact,sans-serif;text-transform:uppercase}
+aside{position:fixed;top:env(safe-area-inset-top,0);bottom:0;left:0;width:var(--w);background:var(--steel);overflow:auto}
+aside img{width:100%;display:block;background:#000}
+aside a{display:block;color:#111;text-decoration:none;padding:13px 8px;border-bottom:1px solid #0003}
+aside a[aria-current]{background:#111;color:#fff}
+main{margin-left:var(--w);max-width:760px;padding:10px}
+.top{font-size:.75rem;color:#a5a7b0;padding:4px 0 10px}
+h2{font-size:1.7rem;margin-bottom:10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.tile{min-height:120px;padding:14px;color:#fff;text-decoration:none;background:linear-gradient(115deg,#4a4c57 45%,#17171c 45%);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;text-align:right}
+.tile b{font:700 1.4rem Oswald,sans-serif;text-transform:uppercase}
+.big{background:var(--steel);color:#111;padding:18px;margin-top:8px}
+.hero{background:linear-gradient(110deg,#000 40%,#3b3d47 40%);padding:18px}
+.no{font-size:3rem;color:#8e919d}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:12px}dt{color:#c4c7d0}dd{text-align:right;font-weight:600}
+.pick{display:flex;flex-wrap:wrap;gap:6px;background:var(--steel);padding:8px}
+button{background:#111;color:#fff;border:0;padding:9px 12px;cursor:pointer}button[aria-pressed=true]{background:#fff;color:#111}
+.pitch{position:relative;aspect-ratio:3/4.2;background:repeating-linear-gradient(#154a2a 0 12.5%,#1a5732 0 25%);border:2px solid #fff7}
+.pitch:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid #fff7}
+.s{position:absolute;transform:translate(-50%,-50%);width:23%;text-align:center;font-size:.62rem;text-decoration:none;color:#fff;overflow-wrap:anywhere;z-index:1}
+.s i{display:block;width:34px;height:34px;margin:0 auto 2px;border-radius:50%;border:2px dashed #fffa;font-style:normal;line-height:30px;font-size:1rem}
+.s.on i{background:var(--steel);color:#111;border:2px solid #fff}
+input,select{width:100%;font:16px Manrope,sans-serif;padding:12px;margin-bottom:8px;background:#17171c;color:#fff;border:1px solid #4a4c57}
 </style></head><body>
-<nav><a href="#top">Головна</a><a href="#season">Сезон</a><a href="#squad">Склад</a><a href="#join">Вступити</a></nav>
-<header class="hero" id="top"><h1>Nightfall</h1><img src="logo.webp" alt="Емблема Nightfall"><div class="cut"></div></header>
-<section id="season"><div class="wrap"><h2>Наш сезон</h2><div class="cards">
-<div class="card"><div class="num">2</div>матчі</div><div class="card"><div class="num">1</div>перемога</div><div class="card"><div class="num">5:5</div>голи</div>
-</div></div></section>
-<section class="band" id="squad"><div class="wrap"><h2>Склад Nightfall NFC</h2><div id="players" aria-live="polite"></div></div></section>
-<section id="join"><div class="wrap box"><h2>Грати за нас</h2><form id="form"><input required aria-label="Ігровий нік" placeholder="Ігровий нік"><select aria-label="Позиція"><option>Воротар</option><option>Захисник</option><option>Півзахисник</option><option>Нападник</option></select><input required aria-label="Discord" placeholder="Ваш Discord"><button class="btn">Подати заявку</button><p id="msg" role="status"></p></form></div></section>
-<footer>Nightfall NFC, кіберфутбольний клуб, 2026</footer>
+<aside><img src="logo.webp" alt="Nightfall"><nav><a href="#club">Клуб</a><a href="#team">Склад</a><a href="#match">Матч</a><a href="#join">Вступ</a></nav></aside>
+<main><p class="top">Офіційна сторінка Nightfall NFC</p>
+<section id="club"><h2>Клуб</h2><div class="tiles">
+<a class="tile" href="#team">Наші гравці<b>Склад клубу</b></a>
+<a class="tile" href="#match">Схема 4-3-3<b>Поле команди</b></a>
+<a class="tile" href="#join">Набір відкрито<b>Грай за нас</b></a></div>
+<div class="big"><h3>Сезон на 25.12.2026</h3><p>Матчі: 2. Перемоги: 1. Поразки: 1. Голи: 5:5.</p></div></section>
+<section id="team" hidden><h2>Склад</h2><div id="card" class="hero" aria-live="polite"></div><div class="pick" id="pick"></div></section>
+<section id="match" hidden><h2>Наш склад на полі</h2><div class="pitch" id="pitch"></div><p class="top">Порожні кружки: вільні місця.</p></section>
+<section id="join" hidden><h2>Вступ до клубу</h2><form id="form"><input required aria-label="Ігровий нік" placeholder="Ігровий нік"><select aria-label="Позиція"><option>Воротар</option><option>Захисник</option><option>Півзахисник</option><option>Нападник</option></select><input required aria-label="Discord" placeholder="Ваш Discord"><button>Подати заявку</button><p id="msg" role="status"></p></form></section>
+</main>
 <script>
 const $=id=>document.getElementById(id);
-function draw(list){$('players').textContent='';for(const m of list){const c=document.createElement('article');c.className='p';const n=document.createElement('h3');n.textContent=m.name;const r=document.createElement('div');r.className='num';r.textContent=+m.ratingAve?m.ratingAve:'-';const s=document.createElement('span');s.textContent=`Матчі: ${m.gamesPlayed||0}, голи: ${m.goals||0}, асисти: ${m.assists||0}`;c.append(n,r,s);$('players').append(c)}}
-draw([{name:'xXNn1Ck1Xx',gamesPlayed:2,ratingAve:'6.2'},{name:'RicarDinho_S3'}]);
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const UA={goalkeeper:'Воротар',defender:'Захисник',midfielder:'Півзахисник',forward:'Нападник'};
+function draw(list){
+const card=$('card'),pick=$('pick');pick.textContent='';
+const show=i=>{const m=list[i],d=el('dl');card.textContent='';
+for(const [k,v] of [['Позиція',UA[m.favoritePosition]||'Ще не визначена'],['Матчі',m.gamesPlayed||0],['Голи',m.goals||0],['Асисти',m.assists||0],['Оцінка',+m.ratingAve?m.ratingAve:'-']])d.append(el('dt',k),el('dd',v));
+card.append(el('div',String(i+1).padStart(2,'0'),'o no'),el('h3',m.name),d);
+[...pick.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+list.forEach((m,i)=>{const b=el('button',m.name);b.onclick=()=>show(i);pick.append(b)});show(0);
+const left=[...list];$('pitch').textContent='';
+[['forward',18,16],['forward',50,11],['forward',82,16],['midfielder',25,38],['midfielder',50,48],['midfielder',75,38],['defender',13,70],['defender',37,74],['defender',63,74],['defender',87,70],['goalkeeper',50,90]].forEach(([p,x,y])=>{const k=left.findIndex(m=>m.favoritePosition===p),m=k<0?null:left.splice(k,1)[0],a=el('a',null,m?'s on':'s');a.href=m?'#team':'#join';a.style.left=x+'%';a.style.top=y+'%';a.append(el('i',m?m.name[0].toUpperCase():'+'),m?m.name:UA[p]);if(m)a.onclick=()=>show(list.indexOf(m));$('pitch').append(a)})}
+draw([{name:'xXNn1Ck1Xx',gamesPlayed:2,ratingAve:'6.2',favoritePosition:'goalkeeper'},{name:'RicarDinho_S3'}]);
 fetch('squad.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.members&&d.members.length)draw(d.members)}).catch(()=>{});
+function view(){const h=location.hash.slice(1),v=['team','match','join'].includes(h)?h:'club';document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==v);document.querySelectorAll('aside a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',view);view();
 $('form').onsubmit=e=>{e.preventDefault();$('msg').textContent='Форма поки не підключена, напишіть капітану клубу.'};
 </script></body></html>
